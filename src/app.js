@@ -279,13 +279,14 @@ async function startScan(file) {
       if (tok !== scanToken || !D) return;
       const reading = m.status === 'recognizing text';
       D.prog = reading ? m.progress : 0;
-      D.stage = reading ? t('Reading items and prices…') : t('Getting the reader ready… (first time only)');
+      D.stage = m.pass > 0 ? t('Taking a closer look…') : reading ? t('Reading items and prices…') : t('Getting the reader ready… (first time only)');
       const p = $('#prog'), s = $('#stage'); if (p) p.style.width = Math.round(D.prog * 100) + '%'; if (s) s.textContent = D.stage;
     }, LANG);
     if (tok !== scanToken || !D) return;
     const found = t('Found {n} {items}', { n: r.items.length, items: pl(r.items.length, 'item') });
     const extra = r.extra ? ' ' + (r.extra > 0 ? t('and {amt} in lines it couldn’t read', { amt: fm(r.extra) }) : t('and {amt} of savings', { amt: fm(-r.extra) })) : '';
-    Object.assign(D, { step: 'review', src: 'receipt', merchant: r.merchant, date: r.date && r.date <= today() ? r.date : today(), cat: r.cat, extra: r.extra, items: r.items.map(i => ({ ...i, who: [...P()] })), mode: 'items', note: `${found}${extra}. ${t('Check them against the receipt.')}` });
+    const note = r.checked ? `${found}. ${t('They add up to the receipt total.')}` : `${found}${extra}. ${t('Check them against the receipt.')}`;
+    Object.assign(D, { step: 'review', src: 'receipt', merchant: r.merchant, date: r.date && r.date <= today() ? r.date : today(), cat: r.cat, extra: r.extra, items: r.items.map(i => ({ name: i.name, amt: i.amt, who: [...P()] })), mode: 'items', note });
     renderSheet();
   } catch (e) {
     if (tok !== scanToken || !D) return;

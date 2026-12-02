@@ -312,6 +312,8 @@ export const LT = {
 "{name} is back in the flat": "{name} vėl gyvena bute",
 "Removed {name}": "Pašalinta: {name}",
 "Your link is copied. Paste it in the home-screen app.": "Nuoroda nukopijuota. Įklijuok ją pradžios ekrano programėlėje.",
-"Changes saved": "Pakeitimai išsaugoti"
+"Changes saved": "Pakeitimai išsaugoti",
+"Taking a closer look…": "Žiūrima atidžiau…",
+"They add up to the receipt total.": "Jos sutampa su čekio suma."
 };
 export const PLURALS = {"en": {"payment": ["payment", "payments"], "item": ["item", "items"], "flatmate": ["flatmate", "flatmates"]}, "lt": {"payment": ["mokėjimas", "mokėjimai", "mokėjimų"], "item": ["prekė", "prekės", "prekių"], "flatmate": ["kambariokas", "kambariokai", "kambariokų"]}};

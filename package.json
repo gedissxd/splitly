@@ -4,7 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node build.mjs",
+    "build:site": "node build.mjs --publish",
+    "eval:receipts": "python3 eval/receipts.py eval/out/dev --seed 1 --per-store 1 && python3 eval/receipts.py eval/out/test --seed 2 --per-store 2",
+    "eval:ocr": "node eval/ocr-run.mjs",
+    "eval:score": "node eval/score.mjs"
   },
   "keywords": [],
   "author": "",
@@ -18,5 +22,6 @@
   "devDependencies": {
     "esbuild": "^0.28.2",
     "firebase-tools": "^15.37.0"
-  }
+  },
+  "type": "module"
 }
