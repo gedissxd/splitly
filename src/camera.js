@@ -70,29 +70,31 @@ export function analyse(gray, w, h, prev, prevBox) {
   return { state: 'ready', motion, box };
 }
 
-const HINT = {
+const EN = {
   starting: 'Starting camera…', dark: 'Too dark. Try the flash or more light.', none: 'Point at a receipt. A darker surface helps.',
-  far: 'Move a little closer', moving: 'Hold still…', ready: 'Hold still…', manual: 'Line up the receipt and tap the button'
+  far: 'Move a little closer', moving: 'Hold still…', ready: 'Hold still…', manual: 'Line up the receipt and tap the button',
+  autoOn: 'Auto: on', autoOff: 'Auto: off', close: 'Close camera', flash: 'Flash', shoot: 'Take photo'
 };
 
-export async function openCamera({ host, onCapture, onError }) {
+export async function openCamera({ host, onCapture, onError, text = {} }) {
+  const HINT = { ...EN, ...text };
   const el = document.createElement('div');
   el.className = 'cam';
   el.innerHTML = `<video playsinline muted autoplay></video>
     <svg class="cam-ov" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="cam-box" rx="2" hidden/></svg>
     <div class="cam-flash"></div>
-    <div class="cam-top"><button class="cam-btn" data-c="close" aria-label="Close camera"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <button class="cam-btn" data-c="torch" aria-label="Flash" hidden><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></button></div>
+    <div class="cam-top"><button class="cam-btn" data-c="close" aria-label="${HINT.close}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="cam-btn" data-c="torch" aria-label="${HINT.flash}" hidden><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></button></div>
     <div class="cam-bot"><p class="cam-hint" role="status">${HINT.starting}</p>
       <div class="cam-row"><button class="cam-chip" data-c="auto"></button>
-        <button class="cam-shut" data-c="shoot" aria-label="Take photo"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" class="cam-ring"/><circle cx="40" cy="40" r="36" class="cam-prog"/><circle cx="40" cy="40" r="29" class="cam-dot"/></svg></button>
+        <button class="cam-shut" data-c="shoot" aria-label="${HINT.shoot}"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" class="cam-ring"/><circle cx="40" cy="40" r="36" class="cam-prog"/><circle cx="40" cy="40" r="29" class="cam-dot"/></svg></button>
         <span class="cam-chip ghost"></span></div></div>`;
   host.appendChild(el);
   const video = el.querySelector('video'), ov = el.querySelector('svg.cam-ov'), rect = el.querySelector('.cam-box'),
     hint = el.querySelector('.cam-hint'), prog = el.querySelector('.cam-prog'), autoBtn = el.querySelector('[data-c=auto]'), torchBtn = el.querySelector('[data-c=torch]');
   let auto = ls.get('splitly-autocap', true), stream = null, timer = null, closed = false, steady = 0, prev = null, prevBox = null, lastBox = null, shown = null, torch = false;
   const sc = document.createElement('canvas'), g = sc.getContext('2d', { willReadFrequently: true });
-  const setAuto = () => { autoBtn.textContent = auto ? 'Auto: on' : 'Auto: off'; autoBtn.classList.toggle('on', auto); };
+  const setAuto = () => { autoBtn.textContent = auto ? HINT.autoOn : HINT.autoOff; autoBtn.classList.toggle('on', auto); };
   const setProg = p => { prog.style.strokeDashoffset = String(226.2 * (1 - p)); };
   setAuto(); setProg(0);
 

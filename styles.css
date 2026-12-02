@@ -199,3 +199,4 @@ label.btn{cursor:pointer}
 .cam-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .cam.flashing .cam-flash{animation:camflash .35s ease-out}
 @keyframes camflash{0%{opacity:.85}100%{opacity:0}}
+.row .t.wrap b{white-space:normal;overflow:visible;line-height:1.25}

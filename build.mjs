@@ -16,6 +16,7 @@ fs.copyFileSync(`${nm}/tesseract.js/dist/tesseract.min.js`, `${out}/ocr/tesserac
 fs.copyFileSync(`${nm}/tesseract.js/dist/worker.min.js`, `${out}/ocr/worker.min.js`);
 for (const f of ['tesseract-core-lstm.wasm.js', 'tesseract-core-simd-lstm.wasm.js']) fs.copyFileSync(`${nm}/tesseract.js-core/${f}`, `${out}/ocr/${f}`);
 fs.copyFileSync(`${nm}/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz`, `${out}/ocr/lang/eng.traineddata.gz`);
+fs.copyFileSync(`${nm}/@tesseract.js-data/lit/4.0.0_best_int/lit.traineddata.gz`, `${out}/ocr/lang/lit.traineddata.gz`);
 fs.writeFileSync(`${out}/.nojekyll`, '');
 console.log('built', V);
 

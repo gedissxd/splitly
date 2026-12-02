@@ -5,8 +5,9 @@ Shared expenses for flatmates: snap a receipt, split it fairly and settle up in 
 An installable phone web app (PWA). Flatmates open the link, tap **Add to Home Screen**, and it runs full screen with its own icon. Data syncs live between everyone in the flat through Firebase, works offline, and catches up when back online. Receipts are read on the phone itself (Tesseract OCR), so no photos are uploaded and no AI key is needed.
 
 ## Features
+- Lietuvių and English (picks the phone's language; switch under **Flat → Language**), euros or pounds per flat
 - Start a flat, invite flatmates with a link, pick "which one are you" when joining
-- Snap a receipt → items and prices read on-device → check and fix → split
+- Scan a receipt with the live camera (auto capture) → items and prices read on-device in Lithuanian or English → check and fix → split
 - Split by item, equally, exact amounts, percentages or shares (integer pence, deterministic rounding)
 - Live balances, "simplify debts", settle up with the payee's Monzo/PayPal/bank details, friendly nudge via the share sheet
 - Activity feed with reactions, 30-day insights, monthly bills that post themselves

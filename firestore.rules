@@ -6,7 +6,7 @@ service cloud.firestore {
     match /households/{hid} {
       allow get: if request.auth != null;
       allow create: if request.auth != null && hid.size() >= 16 && request.resource.data.name is string && request.resource.data.name.size() <= 40;
-      allow update: if request.auth != null && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'name']);
+      allow update: if request.auth != null && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'name', 'currency']);
       allow list, delete: if false;
 
       match /{col}/{id} {

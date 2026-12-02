@@ -11,6 +11,7 @@
   "license": "ISC",
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/lit": "^1.0.0",
     "firebase": "^10.14.1",
     "tesseract.js": "^5.1.1"
   },
