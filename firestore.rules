@@ -1,0 +1,21 @@
+rules_version = '2';
+// Splitly: a flat's ID is a long random code that only appears in its invite link.
+// Signed-in (anonymous) users can open a flat if they know its ID, but can't list or search flats.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /households/{hid} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && hid.size() >= 16 && request.resource.data.name is string && request.resource.data.name.size() <= 40;
+      allow update: if request.auth != null && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'name']);
+      allow list, delete: if false;
+
+      match /{col}/{id} {
+        allow read: if request.auth != null && col in ['expenses', 'settlements', 'recurring'];
+        allow create, update: if request.auth != null && col in ['expenses', 'settlements', 'recurring']
+          && exists(/databases/$(database)/documents/households/$(hid))
+          && request.resource.size() < 60;
+        allow delete: if request.auth != null && col in ['expenses', 'recurring'];
+      }
+    }
+  }
+}
