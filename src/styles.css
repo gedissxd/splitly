@@ -200,3 +200,9 @@ label.btn{cursor:pointer}
 .cam.flashing .cam-flash{animation:camflash .35s ease-out}
 @keyframes camflash{0%{opacity:.85}100%{opacity:0}}
 .row .t.wrap b{white-space:normal;overflow:visible;line-height:1.25}
+.toast.has-act{pointer-events:auto;display:flex;align-items:center;gap:12px;text-align:left}
+.toast-act{background:var(--mint);color:#0c3a22;border-radius:10px;padding:0 12px;min-height:34px;font-weight:800;flex:none}
+.void .t b,.void .amt,.amt.struck{text-decoration:line-through;opacity:.55}
+.dhead .pair{margin:0 0 10px}
+.dhead small{display:block;color:var(--mute);font-weight:600;margin-top:4px}
+.dhead .av.l{margin:0 auto 8px}

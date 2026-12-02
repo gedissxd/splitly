@@ -65,6 +65,14 @@ const fbStore = {
     const { db, fs } = await boot();
     await fs.deleteDoc(fs.doc(db, 'households', hid, col, id));
   },
+  async update(hid, col, id, patch) {
+    const { db, fs } = await boot();
+    await fs.updateDoc(fs.doc(db, 'households', hid, col, id), patch);
+  },
+  async removeMember(hid, mid) {
+    const { db, fs } = await boot();
+    await fs.updateDoc(fs.doc(db, 'households', hid), { [`members.${mid}`]: fs.deleteField() });
+  },
   async react(hid, col, id, emoji, mid, on) {
     const { db, fs } = await boot();
     await fs.updateDoc(fs.doc(db, 'households', hid, col, id),
@@ -112,6 +120,8 @@ const localStore = {
   async updateHousehold(hid, patch) { edit(hid, x => Object.assign(x.household, patch)); },
   async put(hid, col, id, data) { edit(hid, x => { x[col][id] = data; }); },
   async remove(hid, col, id) { edit(hid, x => { delete x[col][id]; }); },
+  async update(hid, col, id, patch) { edit(hid, x => { if (x[col][id]) Object.assign(x[col][id], patch); }); },
+  async removeMember(hid, mid) { edit(hid, x => { delete x.household.members[mid]; }); },
   async react(hid, col, id, emoji, mid, on) {
     edit(hid, x => {
       const d = x[col][id]; if (!d) return;

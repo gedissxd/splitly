@@ -1,6 +1,6 @@
 // Offline shell: network first for the app, cache as a fallback. Firestore keeps its own offline data.
-const CACHE = 'splitly-mx5j4n9s';
-const SHELL = ['./', './index.html', './styles.css?v=mx5j4n9s', './app.js?v=mx5j4n9s', './manifest.webmanifest', './icons/icon-192.png'];
+const CACHE = 'splitly-mx5jr992';
+const SHELL = ['./', './index.html', './styles.css?v=mx5jr992', './app.js?v=mx5jr992', './manifest.webmanifest', './icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

@@ -29,6 +29,7 @@ export function sharesOf(e) {
   return {};
 }
 export function ledger(IDS, expenses, settlements) {
+  settlements = settlements.filter(s => !s.void);            // undone payments don't count
   const all = new Set(IDS);
   expenses.forEach(e => { all.add(e.payer); Object.keys(sharesOf(e)).forEach(k => all.add(k)); });
   settlements.forEach(s => { all.add(s.from); all.add(s.to); });

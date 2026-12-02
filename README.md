@@ -10,6 +10,10 @@ An installable phone web app (PWA). Flatmates open the link, tap **Add to Home S
 - Scan a receipt with the live camera (auto capture) → items and prices read on-device in Lithuanian or English → check and fix → split
 - Split by item, equally, exact amounts, percentages or shares (integer pence, deterministic rounding)
 - Live balances, "simplify debts", settle up with the payee's Monzo/PayPal/bank details, friendly nudge via the share sheet
+- Edit any expense; undo a payment marked by mistake; undo a delete
+- Flatmates who move out drop out of new splits and bills (their balance stays until settled); remove names added by mistake
+- Export every expense, payment and balance as a CSV spreadsheet
+- iPhone: a personal link gets you back in from the home-screen app, which keeps its own storage
 - Activity feed with reactions, 30-day insights, monthly bills that post themselves
 
 ## Set up Firebase (once, about 5 minutes)
