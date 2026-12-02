@@ -41,7 +41,8 @@ const byDate = (a, b) => b.date.localeCompare(a.date) || (b.at || 0) - (a.at || 
 
 const toastEl = $('#toast'); let tt;
 const toast = m => { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 2400); };
-const fail = e => { console.error(e); toast(navigator.onLine ? "Couldn't save that. Try again." : "You're offline. It'll sync when you're back."); };
+const setupMsg = e => /admin-restricted|operation-not-allowed|ADMIN_ONLY/i.test(String(e?.code || e?.message || '')) ? 'Splitly isn’t set up yet: turn on Anonymous sign-in in Firebase.' : String(e?.code || '').includes('permission-denied') ? 'No access. Check the Firestore rules are published.' : /not-found|NOT_FOUND|database.*does not exist/i.test(String(e?.code || '') + e?.message) ? 'Firestore database not created yet.' : '';
+const fail = e => { console.error(e); toast(setupMsg(e) || (navigator.onLine ? "Couldn't save that. Try again." : "You're offline. It'll sync when you're back.")); };
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ph = $('#app'), cols = ['#2BB673', '#FF6B5B', '#F2C94C', '#4363D8', '#8442BF'];
@@ -72,7 +73,7 @@ function connect() {
     postRecurring();
     render(true);
     if (sheet && sheet.type !== 'add') renderSheet(true);
-  }, e => { console.error(e); toast(e.code === 'permission-denied' ? "No access to this flat. Check Firebase rules." : "Sync problem. Retrying…"); });
+  }, e => { console.error(e); toast(setupMsg(e) || "Sync problem. Retrying…"); });
 }
 const posted = new Set();
 function postRecurring() {
@@ -387,7 +388,7 @@ async function joinFrom(hid) {
     if (!sheet || sheet.hid !== hid) return;
     if (!h) { sheet.err = mode === 'demo' ? "That flat isn't on this device. Invite links only work across phones once Firebase is connected." : "That invite link doesn't match a flat. Ask for a fresh one."; }
     sheet.h = h; renderSheet();
-  } catch (e) { if (sheet) { sheet.err = "Couldn't reach Splitly. Check your connection and try again."; renderSheet(); } }
+  } catch (e) { console.error(e); if (sheet) { sheet.err = setupMsg(e) || "Couldn't reach Splitly. Check your connection and try again."; renderSheet(); } }
 }
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-a]'); if (!b) return;

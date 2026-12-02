@@ -1,11 +1,10 @@
-// Paste your Firebase web app config here (Firebase console → Project settings → Your apps → Web app).
-// These values are not secret: they identify the project. Access is controlled by firestore.rules.
-// While apiKey still says PASTE…, Splitly runs in local demo mode (data stays on this device).
+// Firebase web app config. These values are not secret: they identify the project.
+// Access is controlled by firestore.rules (see README).
 export const firebaseConfig = {
-  apiKey: 'PASTE_API_KEY',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: ''
+  apiKey: 'AIzaSyAEizMxL_xs4QwStr_eUSIkr71zAcqLqKs',
+  authDomain: 'split-d2f63.firebaseapp.com',
+  projectId: 'split-d2f63',
+  storageBucket: 'split-d2f63.firebasestorage.app',
+  messagingSenderId: '903870887920',
+  appId: '1:903870887920:web:02a849e20ff0b46543cf35'
 };
