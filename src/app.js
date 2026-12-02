@@ -1,5 +1,6 @@
 import { store, mode, newId, PALETTE } from './store.js';
 import { alloc, addTo, totalOf, sharesOf, ledger } from './money.js';
+import { cameraSupported, openCamera } from './camera.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -263,9 +264,12 @@ const catChips = cur => `<div class="chips">${CATS.map(c => `<button class="chip
 function addSheet() {
   if (D.step === 'capture') return `<div class="sh-head"><b>Add expense</b>${close}</div><div class="sh-body">
     ${D.err ? `<div class="banner bad">${esc(D.err)}</div>` : ''}
-    <label class="cap" for="file"><span class="ic">${ico(IC.cam)}</span><b>Snap a receipt</b><span>Splitly reads the items and prices on your phone. Nothing is uploaded.</span></label>
+    ${cameraSupported() && !D.camFail
+      ? `<button class="cap" data-a="camera"><span class="ic">${ico(IC.cam)}</span><b>Scan a receipt</b><span>Hold your phone over it and Splitly snaps it for you. Nothing is uploaded.</span></button>`
+      : `<label class="cap" for="file-cam"><span class="ic">${ico(IC.cam)}</span><b>Take a photo of the receipt</b><span>Splitly reads the items and prices on your phone. Nothing is uploaded.</span></label>`}
+    <input id="file-cam" type="file" accept="image/*" capture="environment" hidden>
     <input id="file" type="file" accept="image/*" hidden>
-    <button class="btn ghost block" data-a="manual">Enter it manually</button></div>`;
+    <div class="stack"><label class="btn ghost block" for="file">Choose a photo</label><button class="btn ghost block" data-a="manual">Enter it manually</button></div></div>`;
   if (D.step === 'scanning') return `<div class="sh-head"><b>Reading receipt</b>${close}</div><div class="sh-body">
     <div class="scan"><img src="${D.img}" alt="Your receipt"></div>
     <div class="prog"><i id="prog" style="width:${Math.round(D.prog * 100)}%"></i></div><p class="scanmsg" id="stage">${esc(D.stage)}</p>
@@ -373,7 +377,7 @@ function renderSheet(keep) {
   const nb = el.querySelector('.sh-body'); if (nb && keep) nb.scrollTop = y;
   el.classList.add('open'); $('#scrim').classList.add('open');
   if (sheet.type === 'add' && D.step === 'split') updateSum();
-  const f = $('#file'); if (f) f.onchange = () => f.files[0] && startScan(f.files[0]);
+  for (const id of ['#file', '#file-cam']) { const f = $(id); if (f) f.onchange = () => f.files[0] && startScan(f.files[0]); }
 }
 function openSheet(s, focus) { sheet = s; renderSheet(); if (focus) setTimeout(() => $(focus)?.focus(), 320); }
 function closeSheet() { scanToken++; sheet = null; if (D?.img) URL.revokeObjectURL(D.img); D = null; renderSheet(); }
@@ -427,6 +431,18 @@ document.addEventListener('click', async ev => {
       case 'del': sheet.confirm = true; renderSheet(true); break;
       case 'del-no': sheet.confirm = false; renderSheet(true); break;
       case 'del-yes': { const id = sheet.id, e = data.expenses.find(x => x.id === id); closeSheet(); store.remove(hid, 'expenses', id).catch(fail); toast(`Deleted ${e ? e.desc : 'expense'}`); break; }
+      case 'camera':
+        openCamera({
+          host: $('#app'),
+          onCapture: blob => { if (D) startScan(blob); },
+          onError: e => {
+            if (!D) return;
+            D.camFail = true;
+            D.err = e && e.name === 'NotAllowedError' ? 'Camera access is blocked. Allow it in your browser settings, or take a photo instead.' : "Couldn't start the camera. Take a photo instead.";
+            renderSheet();
+          }
+        });
+        break;
       case 'cancel-scan': scanToken++; D.step = 'capture'; renderSheet(); break;
       case 'manual': Object.assign(D, { step: 'review', src: 'manual', mode: 'equal', note: '' }); renderSheet(); setTimeout(() => $('#f-merchant')?.focus(), 320); break;
       case 'back': D.step = D.step === 'split' ? 'review' : 'capture'; renderSheet(); break;
