@@ -32,4 +32,4 @@ With no Firebase config, the app runs in demo mode (data stays on that device).
 Local testing against the Firebase emulator: set `projectId` to `demo-splitly` in `src/config.js`, then `npx firebase emulators:start --only firestore,auth --project demo-splitly`.
 
 ## Deploy
-`dist/` is a static site. It's published on GitHub Pages from the `gh-pages` branch; any static host (Firebase Hosting, Netlify, Cloudflare Pages) also works.
+`node build.mjs --publish` builds the app and copies it to the repo root, which GitHub Pages serves from `main` (the root `index.html`, `app.js`, `chunks/`, `ocr/` etc. are build output; edit `src/` instead). `dist/` is the same static site for any other host (Firebase Hosting, Netlify, Cloudflare Pages).

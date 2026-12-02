@@ -18,3 +18,11 @@ for (const f of ['tesseract-core-lstm.wasm.js', 'tesseract-core-simd-lstm.wasm.j
 fs.copyFileSync(`${nm}/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz`, `${out}/ocr/lang/eng.traineddata.gz`);
 fs.writeFileSync(`${out}/.nojekyll`, '');
 console.log('built', V);
+
+// `node build.mjs --publish` also copies the built app to the repo root,
+// so GitHub Pages serves it from main / (root) as well as from gh-pages.
+if (process.argv.includes('--publish')) {
+  for (const d of ['chunks', 'ocr', 'icons']) fs.rmSync(d, { recursive: true, force: true });
+  fs.cpSync(out, '.', { recursive: true, filter: s => !s.includes('/.git') });
+  console.log('published to repo root');
+}
